@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailSentry Insight™</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>📧 MailSentry Insight™</h1>
+        <p>Enterprise Email Intelligence & Analytics Engine</p>
+    </header>
+
+    <div class="card">
+        <h2>System Information</h2>
+
+        <div class="info">
+            <p><strong>Status:</strong> Connected to Gmail</p>
+            <p><strong>Emails Processed:</strong> 50</p>
+            <p><strong>Categories:</strong> Sales, Support, HR, Invoice, Internal, Spam</p>
+        </div>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="box">
+            <h3>Total Emails</h3>
+            <h1>50</h1>
+        </div>
+
+        <div class="box">
+            <h3>Sales Leads</h3>
+            <h1>12</h1>
+        </div>
+
+        <div class="box">
+            <h3>Support</h3>
+            <h1>8</h1>
+        </div>
+
+        <div class="box">
+            <h3>Invoices</h3>
+            <h1>15</h1>
+        </div>
+
+    </div>
+
+    <div class="graphs">
+
+        <div class="graph-card">
+            <h2>Category Distribution</h2>
+            <img src="{{ url_for('static', filename='category_distribution.png') }}" alt="Pie Chart">
+        </div>
+
+        <div class="graph-card">
+            <h2>Top 5 Senders</h2>
+            <img src="{{ url_for('static', filename='top_senders.png') }}" alt="Bar Chart">
+        </div>
+
+        <div class="graph-card">
+            <h2>Emails Per Day</h2>
+            <img src="{{ url_for('static', filename='daily_volume.png') }}" alt="Line Chart">
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 MailSentry Insight™ | Developed using Python, HTML & CSS</p>
+    </footer>
+    </div>
+    <div class="table-card">
+
+<h2>📧 Processed Emails</h2>
+
+
+
+<table>
+
+<thead>
+<tr>
+<th>Email ID</th>
+<th>Sender</th>
+<th>Subject</th>
+<th>Date</th>
+<th>Category</th>
+<th>Body Preview</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for row in processed %}
+
+<tr>
+
+<td>{{ row.email_id }}</td>
+<td>{{ row.sender }}</td>
+<td>{{ row.subject }}</td>
+<td>{{ row.date }}</td>
+
+<td>
+<span class="badge">
+{{ row.category }}
+</span>
+</td>
+
+<td>{{ row.body_preview }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+<div class="table-card">
+
+<h2>📑 Extracted Entities</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Email ID</th>
+<th>Phone</th>
+<th>Invoice ID</th>
+<th>Ticket ID</th>
+<th>Amount</th>
+<th>Order ID</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in entities %}
+
+<tr>
+
+<td>{{ row.email_id }}</td>
+<td>{{ row.phone_number }}</td>
+<td>{{ row.invoice_id }}</td>
+<td>{{ row.ticket_id }}</td>
+<td>{{ row.amount }}</td>
+<td>{{ row.order_id }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+</div>
+
+</body>
+</html>

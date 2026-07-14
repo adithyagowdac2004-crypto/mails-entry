@@ -1,0 +1,275 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    color:#fff;
+}
+
+/* Container */
+
+.container{
+    width:95%;
+    margin:auto;
+    padding:25px;
+}
+
+/* Header */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(12px);
+    padding:25px 35px;
+    border-radius:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.3);
+    animation:fadeDown .8s;
+}
+
+.header h1{
+    font-size:38px;
+}
+
+.tagline{
+    color:#cbd5e1;
+}
+
+.status{
+    background:#22c55e;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* Dashboard Cards */
+
+.dashboard{
+    margin-top:30px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.box{
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+
+    border-radius:20px;
+
+    padding:30px;
+
+    text-align:center;
+
+    transition:.4s;
+
+    animation:zoom .7s;
+
+}
+
+.box:hover{
+
+    transform:translateY(-12px) scale(1.03);
+
+    background:#2563eb;
+
+}
+
+.box h3{
+
+    color:#dbeafe;
+
+}
+
+.box h1{
+
+    margin-top:15px;
+
+    font-size:42px;
+
+}
+
+/* Graphs */
+
+.graphs{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(380px,1fr));
+
+    gap:25px;
+
+    margin-top:35px;
+
+}
+
+.graph-card{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(12px);
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.3s;
+
+}
+
+.graph-card:hover{
+
+    transform:scale(1.03);
+
+}
+
+.graph-card h2{
+
+    margin-bottom:20px;
+
+}
+
+.graph-card img{
+
+    width:240px;
+
+    height:180px;
+
+    object-fit:contain;
+
+}
+
+/* Tables */
+
+.table-card{
+
+    margin-top:35px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    overflow-x:auto;
+
+}
+
+.table-card h2{
+
+    margin-bottom:20px;
+
+}
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+}
+
+table th{
+
+    background:#2563eb;
+
+    padding:15px;
+
+}
+
+table td{
+
+    padding:12px;
+
+    border-bottom:1px solid rgba(255,255,255,.1);
+
+}
+
+table tr:hover{
+
+    background:rgba(255,255,255,.08);
+
+}
+
+/* Badge */
+
+.badge{
+
+    background:#22c55e;
+
+    padding:7px 16px;
+
+    border-radius:25px;
+
+    color:white;
+
+    font-size:13px;
+
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:40px;
+
+    text-align:center;
+
+    color:#94a3b8;
+
+}
+
+/* Animations */
+
+@keyframes zoom{
+
+from{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+@keyframes fadeDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
